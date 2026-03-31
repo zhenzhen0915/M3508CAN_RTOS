@@ -25,7 +25,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "Self_CAN.h"
+#include "Pid.h"
+#include "UART.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -142,7 +144,7 @@ void StartDefaultTask(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-    osDelay(1);
+    osDelay(1000);
   }
   /* USER CODE END StartDefaultTask */
 }
@@ -160,6 +162,8 @@ void StartM3508_Transmit(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+    M3508_Can_send_data_1(&hcan1, M3508_Speed_Transmit1.speed1, M3508_Speed_Transmit1.speed2, 
+                                   M3508_Speed_Transmit1.speed3, M3508_Speed_Transmit1.speed4);
     osDelay(1);
   }
   /* USER CODE END StartM3508_Transmit */
@@ -178,6 +182,7 @@ void StartPID_Calculate(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+    M3508_Speed_Transmit1.speed1 = PID_Speed(M3508_Target_Speed1.speed1, M3508_1_Data.speed, 1.0f, 0.01f, 0.1f);
     osDelay(1);
   }
   /* USER CODE END StartPID_Calculate */
@@ -196,6 +201,7 @@ void StartUART_Transmit(void const * argument)
   /* Infinite loop */
   for(;;)
   {
+    UART_Transmit_Motor_Data(M3508_1_Data.angle, M3508_1_Data.speed);
     osDelay(1);
   }
   /* USER CODE END StartUART_Transmit */

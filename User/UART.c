@@ -5,6 +5,9 @@
 #include "string.h"
 #include "stdio.h"
 
+/*变量定义*/
+char UART_Rx_Buffer[256]; //UART接收缓冲区
+
 /*基础代码*/
 void UART_Init(char *UART_Rx_Buffer)
 {

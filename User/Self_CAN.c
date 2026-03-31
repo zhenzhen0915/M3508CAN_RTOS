@@ -4,8 +4,8 @@
 
 struct Struct_CAN_Manage_Object CAN1_Manage_Object = {0};
 struct Struct_CAN_Manage_Object CAN2_Manage_Object = {0};
+struct Struct_CAN_M3508_Speed M3508_Speed_Transmit1 = {0};
 struct M3508 M3508_1_Data = {0};
-//struct M3508 M3508_1_Data = {0};
 
 uint8_t CAN1_0x1ff_Tx_Data[8] = {0};
 uint8_t CAN1_0x200_Tx_Data[8] = {0};

@@ -1,0 +1,1 @@
+m3508can_rtos\startup_stm32f427xx.o: startup_stm32f427xx.s

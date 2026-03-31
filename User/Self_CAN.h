@@ -45,6 +45,13 @@ struct M3508
     uint8_t Error;
 };
 
+struct Struct_CAN_M3508_Speed
+{
+    int16_t speed1;
+    int16_t speed2;
+    int16_t speed3;
+    int16_t speed4;
+};
 
 /*初始化结构体*/
 extern CAN_HandleTypeDef hcan1;
@@ -56,6 +63,7 @@ extern struct Struct_CAN_Manage_Object CAN2_Manage_Object;
 extern uint8_t CAN1_0x220_Tx_Data[];
 
 extern struct M3508 M3508_1_Data;
+extern struct Struct_CAN_M3508_Speed M3508_Speed_Transmit1;
 
 /*函数声明*/
 void CAN_Init(CAN_HandleTypeDef *hcan, CAN_Call_Back Callback_Function);    //初始化函数

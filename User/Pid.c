@@ -3,6 +3,9 @@
 
 #include "stdio.h"
 
+struct Struct_CAN_M3508_TargetSpeed M3508_Target_Speed1 = {0};
+extern struct M3508 M3508_1_Data;
+
 int16_t PID_Speed(int16_t target_speed, int16_t current_speed, float Kp, float Ki, float Kd)
 {
     static int16_t previous_error = 0;

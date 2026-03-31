@@ -26,7 +26,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "Self_CAN.h"
+#include "Pid.h"
+#include "UART.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,6 +97,13 @@ int main(void)
   MX_CAN1_Init();
   MX_USART6_UART_Init();
   /* USER CODE BEGIN 2 */
+
+  CAN_Init(&hcan1, Dispose_CAN_Call_Back);
+  CAN_Feilter_Mask_Config(&hcan1, 0x201, 0x7FF, CAN_FILTER_FIFO0);
+  UART_Init(UART_Rx_Buffer);
+
+  /*临时设置*/
+  M3508_Target_Speed1.speed1 = 500;
 
   /* USER CODE END 2 */
 
