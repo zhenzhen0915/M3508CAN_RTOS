@@ -36,3 +36,4 @@ m3508can_rtos\uart.o: ..\User\Self_CAN.h
 m3508can_rtos\uart.o: ..\User\UART.h
 m3508can_rtos\uart.o: D:\Keil5\Core\ARM\ARMCC\Bin\..\include\string.h
 m3508can_rtos\uart.o: D:\Keil5\Core\ARM\ARMCC\Bin\..\include\stdio.h
+m3508can_rtos\uart.o: D:\Keil5\Core\ARM\ARMCC\Bin\..\include\ctype.h

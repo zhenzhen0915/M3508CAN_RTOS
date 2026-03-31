@@ -4,6 +4,7 @@
 #include "UART.h"
 #include "string.h"
 #include "stdio.h"
+#include "ctype.h"
 
 /*变量定义*/
 char UART_Rx_Buffer[256]; //UART接收缓冲区
@@ -20,11 +21,52 @@ void UART_Transmit(char *UART_Tx_Buffer)
     __HAL_DMA_DISABLE_IT(huart6.hdmatx,DMA_IT_HT);
 }
 
+/*处理消息*/
+int16_t UART_Parse_Motor_Data(char *UART_Rx_Buffer, uint16_t Buffer_Size)
+{
+    int16_t OutPut = 0;
+    for(int i = 0; i < Buffer_Size; i++)
+    {
+        if((isalpha(UART_Rx_Buffer[i])) || (UART_Rx_Buffer[i]==NULL))
+        {
+            break;
+        }
+        if(isalnum(UART_Rx_Buffer[i]))
+        {
+            OutPut = ( OutPut * 10 ) + UART_Rx_Buffer[i] - '0';
+        }
+    }
+    return OutPut;
+}
+
 /*传输电机数据*/
 void UART_Transmit_Motor_Data(int16_t angle, int16_t speed)
 {
 	char Data_Tx[16];
 	sprintf(Data_Tx,"%d, %d\n", angle, speed);
     HAL_UART_Transmit(&huart6, (uint8_t *)Data_Tx, strlen(Data_Tx), HAL_MAX_DELAY);
+}
+
+int16_t UART_Rx_Dispose(char *Rx_Buffer, uint16_t Size)
+{
+    if(Rx_Buffer[0] != NULL) 
+    {
+        int16_t Received_Data = UART_Parse_Motor_Data(Rx_Buffer, Size);
+
+        if(Received_Data != 0)
+        {
+            if(Received_Data > 5000) //假设有效数据范围为0-5000
+            {
+                Received_Data = 5000;
+            }
+            else if(Received_Data < -5000)
+            {
+                Received_Data = -5000;
+            }
+            return Received_Data;
+        }
+    }
+
+    return 0;
 }
 
