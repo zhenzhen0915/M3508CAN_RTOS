@@ -67,7 +67,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     if(huart->Instance == USART6)
     {
       M3508_Target_Speed1.speed1 = UART_Rx_Dispose(UART_Rx_Buffer, Size);
-      UART_Init(UART_Rx_Buffer); //重新启动DMA接收
+      UART_Init(UART_Rx_Buffer); //重新初始化DMA接收
     }
 }
 
