@@ -31,4 +31,5 @@ m3508can_rtos\pid.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h
 m3508can_rtos\pid.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h
 m3508can_rtos\pid.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
 m3508can_rtos\pid.o: ..\User\Self_CAN.h
+m3508can_rtos\pid.o: D:\Keil5\Core\ARM\ARMCC\Bin\..\include\math.h
 m3508can_rtos\pid.o: D:\Keil5\Core\ARM\ARMCC\Bin\..\include\stdio.h

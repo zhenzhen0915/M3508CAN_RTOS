@@ -4,8 +4,10 @@
 
 struct Struct_CAN_Manage_Object CAN1_Manage_Object = {0};
 struct Struct_CAN_Manage_Object CAN2_Manage_Object = {0};
-struct Struct_CAN_M3508_Speed M3508_Speed_Transmit1 = {0};
-struct M3508 M3508_1_Data = {0};
+struct Struct_CAN_Motor_Speed M3508_Speed_Transmit1 = {0};
+struct Struct_CAN_Motor_Speed GM6020_Speed_Transmit1 = {0};
+struct Motor_Receive_Data M3508_1_Data = {0};
+struct Motor_Receive_Data GM6020_1_Data = {0};
 
 uint8_t CAN1_0x1ff_Tx_Data[8] = {0};
 uint8_t CAN1_0x200_Tx_Data[8] = {0};
@@ -83,15 +85,43 @@ uint8_t M3508_Can_send_data_1(CAN_HandleTypeDef *hcan,
     if(Can_send_data_Check(Torque4) != HAL_OK){return HAL_ERROR;}
     //定义数组并填充数据
     uint8_t Tx_Data[8] = {0};
-	Tx_Data[0] = (uint8_t)(Torque1 >> 8);
+	Tx_Data[0] = (uint8_t)(Torque1 >> 8 & 0xFF);
 	Tx_Data[1] = (uint8_t)(Torque1 & 0xFF);
-	Tx_Data[2] = (uint8_t)(Torque2 >> 8);
+	Tx_Data[2] = (uint8_t)(Torque2 >> 8 & 0xFF);
 	Tx_Data[3] = (uint8_t)(Torque2 & 0xFF);
-	Tx_Data[4] = (uint8_t)(Torque3 >> 8);
+	Tx_Data[4] = (uint8_t)(Torque3 >> 8 & 0xFF);
 	Tx_Data[5] = (uint8_t)(Torque3 & 0xFF);
-	Tx_Data[6] = (uint8_t)(Torque4 >> 8);
+	Tx_Data[6] = (uint8_t)(Torque4 >> 8 & 0xFF);
 	Tx_Data[7] = (uint8_t)(Torque4 & 0xFF);
 	return (Can_send_data(hcan, 0x200, Tx_Data, 8));
+}
+
+uint8_t GM6020_Can_send_data_1(CAN_HandleTypeDef *hcan,
+                               int16_t Torque1, int16_t Torque2, int16_t Torque3, int16_t Torque4)
+{
+    //检查输入参数
+    if(hcan == NULL)
+    {
+        return HAL_ERROR;
+    }
+
+    //检查电流范围
+    if(Can_send_data_Check_Volt(Torque1) != HAL_OK){return HAL_ERROR;}
+    if(Can_send_data_Check_Volt(Torque2) != HAL_OK){return HAL_ERROR;}
+    if(Can_send_data_Check_Volt(Torque3) != HAL_OK){return HAL_ERROR;}
+    if(Can_send_data_Check_Volt(Torque4) != HAL_OK){return HAL_ERROR;}
+
+    //定义数组并填充数据
+    uint8_t Tx_Data[8] = {0};
+    Tx_Data[0] = (uint8_t)(Torque1 >> 8 & 0xFF);
+    Tx_Data[1] = (uint8_t)(Torque1 & 0xFF);
+    Tx_Data[2] = (uint8_t)(Torque2 >> 8 & 0xFF);
+    Tx_Data[3] = (uint8_t)(Torque2 & 0xFF);
+    Tx_Data[4] = (uint8_t)(Torque3 >> 8 & 0xFF);
+    Tx_Data[5] = (uint8_t)(Torque3 & 0xFF);
+    Tx_Data[6] = (uint8_t)(Torque4 >> 8 & 0xFF);
+    Tx_Data[7] = (uint8_t)(Torque4 & 0xFF);
+    return (Can_send_data(hcan, 0x1FF, Tx_Data, 8));
 }
 
 uint8_t Can_send_data(CAN_HandleTypeDef *hcan, uint16_t ID, uint8_t *data, uint8_t len)
@@ -121,7 +151,16 @@ uint8_t Can_send_data(CAN_HandleTypeDef *hcan, uint16_t ID, uint8_t *data, uint8
 
 uint8_t Can_send_data_Check(int16_t Torque)
 {
-    if(Torque > 16383 || Torque < -16384)
+    if(Torque > 16384 || Torque < -16384)
+    {
+        return HAL_ERROR;
+    }
+    return HAL_OK;
+}
+
+uint8_t Can_send_data_Check_Volt(int16_t Torque)
+{
+    if(Torque > 25000 || Torque < -25000)
     {
         return HAL_ERROR;
     }
@@ -150,6 +189,26 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
     }
 }
 
+void HAL_CAN_RxFifo1MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+    static struct Struct_CAN_Rx_Buffer CAN_Rx_Buffer;
+    if(hcan->Instance == CAN1)
+    {
+        HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO1, &CAN_Rx_Buffer.Header, CAN_Rx_Buffer.Data);
+        if(CAN1_Manage_Object.Callback_Function != NULL)
+        {
+            CAN1_Manage_Object.Callback_Function(&CAN_Rx_Buffer);
+        }
+    }
+    if(hcan->Instance == CAN2)
+    {
+        HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO1, &CAN_Rx_Buffer.Header, CAN_Rx_Buffer.Data);
+        if(CAN2_Manage_Object.Callback_Function != NULL)
+        {
+            CAN2_Manage_Object.Callback_Function(&CAN_Rx_Buffer);
+        }
+    }
+}
 
 //回调函数处理数据
 void NULL_Call_Back(struct Struct_CAN_Rx_Buffer *CAN_Rx_Buffer)
@@ -157,19 +216,28 @@ void NULL_Call_Back(struct Struct_CAN_Rx_Buffer *CAN_Rx_Buffer)
     //空回调函数，方便不接收时初始化
 }
 
+void Dispose_CAN_Call_Back_Data(struct Struct_CAN_Rx_Buffer *CAN_Rx_Buffer, struct Motor_Receive_Data *Motor_Data)
+{
+    int16_t a = 0;
+	
+    a = (CAN_Rx_Buffer->Data[0] << 8) | CAN_Rx_Buffer->Data[1];
+    Motor_Data->angle = a;
+    a = (CAN_Rx_Buffer->Data[2] << 8) | CAN_Rx_Buffer->Data[3];
+    Motor_Data->speed = a;
+    a = (CAN_Rx_Buffer->Data[4] << 8) | CAN_Rx_Buffer->Data[5];
+    Motor_Data->current = a;
+    Motor_Data->temperature = CAN_Rx_Buffer->Data[6];
+    Motor_Data->Error = CAN_Rx_Buffer->Data[7];    
+}
+
 void Dispose_CAN_Call_Back(struct Struct_CAN_Rx_Buffer *CAN_Rx_Buffer)
 {
     if(CAN_Rx_Buffer->Header.StdId == 0x201)
     {
-        int16_t a = 0;
-
-        a = (CAN_Rx_Buffer->Data[0] << 8) | CAN_Rx_Buffer->Data[1];
-        M3508_1_Data.angle = a/16384.0f*360.0f;
-        a = (CAN_Rx_Buffer->Data[2] << 8) | CAN_Rx_Buffer->Data[3];
-        M3508_1_Data.speed = a;
-        a = (CAN_Rx_Buffer->Data[4] << 8) | CAN_Rx_Buffer->Data[5];
-        M3508_1_Data.current = a;
-        M3508_1_Data.temperature = CAN_Rx_Buffer->Data[6];
-        M3508_1_Data.Error = CAN_Rx_Buffer->Data[7]; 
+        Dispose_CAN_Call_Back_Data(CAN_Rx_Buffer, &M3508_1_Data);
+    }
+    if(CAN_Rx_Buffer->Header.StdId == 0x205)
+    {
+        Dispose_CAN_Call_Back_Data(CAN_Rx_Buffer, &GM6020_1_Data);
     }
 }

@@ -50,9 +50,8 @@
 
 /* USER CODE END Variables */
 osThreadId defaultTaskHandle;
-osThreadId M3508_TransmitHandle;
-osThreadId PID_CalculateHandle;
 osThreadId UART_TransmitHandle;
+osThreadId myTask03Handle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -60,9 +59,8 @@ osThreadId UART_TransmitHandle;
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void const * argument);
-void StartM3508_Transmit(void const * argument);
-void StartPID_Calculate(void const * argument);
 void StartUART_Transmit(void const * argument);
+void Start6020_Pid_Transmit(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -113,17 +111,13 @@ void MX_FREERTOS_Init(void) {
   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
 
-  /* definition and creation of M3508_Transmit */
-  osThreadDef(M3508_Transmit, StartM3508_Transmit, osPriorityIdle, 0, 128);
-  M3508_TransmitHandle = osThreadCreate(osThread(M3508_Transmit), NULL);
-
-  /* definition and creation of PID_Calculate */
-  osThreadDef(PID_Calculate, StartPID_Calculate, osPriorityIdle, 0, 128);
-  PID_CalculateHandle = osThreadCreate(osThread(PID_Calculate), NULL);
-
   /* definition and creation of UART_Transmit */
   osThreadDef(UART_Transmit, StartUART_Transmit, osPriorityIdle, 0, 128);
   UART_TransmitHandle = osThreadCreate(osThread(UART_Transmit), NULL);
+
+  /* definition and creation of myTask03 */
+  osThreadDef(myTask03, Start6020_Pid_Transmit, osPriorityIdle, 0, 128);
+  myTask03Handle = osThreadCreate(osThread(myTask03), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -149,45 +143,6 @@ void StartDefaultTask(void const * argument)
   /* USER CODE END StartDefaultTask */
 }
 
-/* USER CODE BEGIN Header_StartM3508_Transmit */
-/**
-* @brief Function implementing the M3508_Transmit thread.
-* @param argument: Not used
-* @retval None
-*/
-/* USER CODE END Header_StartM3508_Transmit */
-void StartM3508_Transmit(void const * argument)
-{
-  /* USER CODE BEGIN StartM3508_Transmit */
-  /* Infinite loop */
-  for(;;)
-  {
-    M3508_Can_send_data_1(&hcan1, M3508_Speed_Transmit1.speed1, M3508_Speed_Transmit1.speed2, 
-                                   M3508_Speed_Transmit1.speed3, M3508_Speed_Transmit1.speed4);
-    osDelay(1);
-  }
-  /* USER CODE END StartM3508_Transmit */
-}
-
-/* USER CODE BEGIN Header_StartPID_Calculate */
-/**
-* @brief Function implementing the PID_Calculate thread.
-* @param argument: Not used
-* @retval None
-*/
-/* USER CODE END Header_StartPID_Calculate */
-void StartPID_Calculate(void const * argument)
-{
-  /* USER CODE BEGIN StartPID_Calculate */
-  /* Infinite loop */
-  for(;;)
-  {
-    M3508_Speed_Transmit1.speed1 = PID_Speed(M3508_Target_Speed1.speed1, M3508_1_Data.speed, 1.0f, 0.05f, 0.3f);
-    osDelay(1);
-  }
-  /* USER CODE END StartPID_Calculate */
-}
-
 /* USER CODE BEGIN Header_StartUART_Transmit */
 /**
 * @brief Function implementing the UART_Transmit thread.
@@ -202,10 +157,33 @@ void StartUART_Transmit(void const * argument)
   for(;;)
   {
     UART_Transmit_Motor_Data(M3508_1_Data.angle, M3508_1_Data.speed, M3508_Target_Speed1.speed1,
-                             0, 0, 0, 0);
+                             GM6020_1_Data.angle, GM6020_Target_Angle1.angle1, GM6020_1_Data.speed ,
+							 GM6020_Target_Speed1.speed1);
     osDelay(10);
   }
   /* USER CODE END StartUART_Transmit */
+}
+
+/* USER CODE BEGIN Header_Start6020_Pid_Transmit */
+/**
+* @brief Function implementing the myTask03 thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_Start6020_Pid_Transmit */
+void Start6020_Pid_Transmit(void const * argument)
+{
+  /* USER CODE BEGIN Start6020_Pid_Transmit */
+  /* Infinite loop */
+  for(;;)
+  {
+	GM6020_Target_Angle1.angle1 = M3508_1_Data.angle;
+	GM6020_Target_Speed1.speed1	  = PID_Angle(GM6020_Target_Angle1.angle1, GM6020_1_Data.angle, 2.0f, 0.05f, 0.0025f);
+    GM6020_Speed_Transmit1.speed1 = PID_Speed(GM6020_Target_Speed1.speed1, GM6020_1_Data.speed, 45.0f, 0.0f, 2.0f);
+    GM6020_Can_send_data_1(&hcan1, GM6020_Speed_Transmit1.speed1, 0, 0, 0);
+    osDelay(1);
+  }
+  /* USER CODE END Start6020_Pid_Transmit */
 }
 
 /* Private application code --------------------------------------------------*/

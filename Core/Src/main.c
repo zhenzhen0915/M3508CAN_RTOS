@@ -66,7 +66,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
     if(huart->Instance == USART6)
     {
-      M3508_Target_Speed1.speed1 = UART_Rx_Dispose(UART_Rx_Buffer, Size);
+      GM6020_Target_Angle1.angle1 = (UART_Rx_Dispose(UART_Rx_Buffer, Size)/360.0f)*8191.0f;
       UART_Init(UART_Rx_Buffer); //重新初始化DMA接收
     }
 }
@@ -108,8 +108,10 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   CAN_Init(&hcan1, Dispose_CAN_Call_Back);
-  CAN_Feilter_Mask_Config(&hcan1, 0x201, 0x7FF, CAN_FIFO_0);
+  CAN_Feilter_Mask_Config(&hcan1, 0x201, 0x7F8, CAN_FIFO_0);
   UART_Init(UART_Rx_Buffer);
+  
+  GM6020_Target_Angle1.angle1 = 4096;
 
   /*临时设置*/
   M3508_Target_Speed1.speed1 = 500;
