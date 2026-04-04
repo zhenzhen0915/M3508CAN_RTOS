@@ -108,7 +108,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   CAN_Init(&hcan1, Dispose_CAN_Call_Back);
-  CAN_Feilter_Mask_Config(&hcan1, 0x201, 0x7FF, CAN_FILTER_FIFO0);
+  CAN_Feilter_Mask_Config(&hcan1, 0x201, 0x7FF, CAN_FIFO_0);
   UART_Init(UART_Rx_Buffer);
 
   /*临时设置*/

@@ -182,7 +182,7 @@ void StartPID_Calculate(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-    M3508_Speed_Transmit1.speed1 = PID_Speed(M3508_Target_Speed1.speed1, M3508_1_Data.speed, 1.0f, 0.01f, 0.1f);
+    M3508_Speed_Transmit1.speed1 = PID_Speed(M3508_Target_Speed1.speed1, M3508_1_Data.speed, 1.0f, 0.05f, 0.3f);
     osDelay(1);
   }
   /* USER CODE END StartPID_Calculate */
@@ -201,8 +201,9 @@ void StartUART_Transmit(void const * argument)
   /* Infinite loop */
   for(;;)
   {
-    UART_Transmit_Motor_Data(M3508_1_Data.angle, M3508_1_Data.speed);
-    osDelay(1);
+    UART_Transmit_Motor_Data(M3508_1_Data.angle, M3508_1_Data.speed, M3508_Target_Speed1.speed1,
+                             0, 0, 0, 0);
+    osDelay(10);
   }
   /* USER CODE END StartUART_Transmit */
 }

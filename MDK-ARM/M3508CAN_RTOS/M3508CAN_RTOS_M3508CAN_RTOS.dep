@@ -1,6 +1,6 @@
 Dependencies for Project 'M3508CAN_RTOS', Target 'M3508CAN_RTOS': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
-F (startup_stm32f427xx.s)(0x69CBB0BA)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I ../Drivers/CMSIS/Include-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 537" --pd "_RTE_ SETA 1" --pd "STM32F427xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32f427xx.lst --xref -o m3508can_rtos\startup_stm32f427xx.o --depend m3508can_rtos\startup_stm32f427xx.d)
+F (startup_stm32f427xx.s)(0x69CFA6EB)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I ../Drivers/CMSIS/Include-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 537" --pd "_RTE_ SETA 1" --pd "STM32F427xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32f427xx.lst --xref -o m3508can_rtos\startup_stm32f427xx.o --depend m3508can_rtos\startup_stm32f427xx.d)
 F (..\User\Pid.c)(0x69CBC11D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\pid.o --omf_browse m3508can_rtos\pid.crf --depend m3508can_rtos\pid.d)
 I (..\User\Pid.h)(0x69CBBE26)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x69AAC19A)
@@ -66,7 +66,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x69AAC19A)
 I (..\User\Self_CAN.h)(0x69CBBD7E)
-F (..\User\UART.c)(0x69CBCD21)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\uart.o --omf_browse m3508can_rtos\uart.crf --depend m3508can_rtos\uart.d)
+F (..\User\UART.c)(0x69D0C3C9)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\uart.o --omf_browse m3508can_rtos\uart.crf --depend m3508can_rtos\uart.d)
 I (../Core/Inc/usart.h)(0x69CBA68A)
 I (../Core/Inc/main.h)(0x69CBA68B)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x69AAC19A)
@@ -100,11 +100,11 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x69AAC19A)
 I (../Core/Inc/dma.h)(0x69CBA68A)
 I (..\User\Self_CAN.h)(0x69CBBD7E)
-I (..\User\UART.h)(0x69CBCE9F)
+I (..\User\UART.h)(0x69D0C363)
 I (D:\Keil5\Core\ARM\ARMCC\include\string.h)(0x6025237E)
 I (D:\Keil5\Core\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (D:\Keil5\Core\ARM\ARMCC\include\ctype.h)(0x60252376)
-F (../Core/Src/main.c)(0x69CBCF3D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\main.o --omf_browse m3508can_rtos\main.crf --depend m3508can_rtos\main.d)
+F (../Core/Src/main.c)(0x69D0BA91)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\main.o --omf_browse m3508can_rtos\main.crf --depend m3508can_rtos\main.d)
 I (../Core/Inc/main.h)(0x69CBA68B)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x69AAC19A)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x69CBA68A)
@@ -155,7 +155,7 @@ I (../Core/Inc/usart.h)(0x69CBA68A)
 I (../Core/Inc/gpio.h)(0x69CBA689)
 I (../User/Self_CAN.h)(0x69CBBD7E)
 I (../User/Pid.h)(0x69CBBE26)
-I (../User/UART.h)(0x69CBCE9F)
+I (../User/UART.h)(0x69D0C363)
 F (../Core/Src/gpio.c)(0x69CBA689)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\gpio.o --omf_browse m3508can_rtos\gpio.crf --depend m3508can_rtos\gpio.d)
 I (../Core/Inc/gpio.h)(0x69CBA689)
 I (../Core/Inc/main.h)(0x69CBA68B)
@@ -188,7 +188,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x69AAC19A
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x69AAC19A)
-F (../Core/Src/freertos.c)(0x69CBBF2D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\freertos.o --omf_browse m3508can_rtos\freertos.crf --depend m3508can_rtos\freertos.d)
+F (../Core/Src/freertos.c)(0x69D0C5EE)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\freertos.o --omf_browse m3508can_rtos\freertos.crf --depend m3508can_rtos\freertos.d)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69AAC0A0)
 I (D:\Keil5\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
 I (D:\Keil5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -235,8 +235,8 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x69AAC0A0)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x69AAC0A0)
 I (../User/Self_CAN.h)(0x69CBBD7E)
 I (../User/Pid.h)(0x69CBBE26)
-I (../User/UART.h)(0x69CBCE9F)
-F (../Core/Src/can.c)(0x69CBA689)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\can.o --omf_browse m3508can_rtos\can.crf --depend m3508can_rtos\can.d)
+I (../User/UART.h)(0x69D0C363)
+F (../Core/Src/can.c)(0x69CFA6E8)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\can.o --omf_browse m3508can_rtos\can.crf --depend m3508can_rtos\can.d)
 I (../Core/Inc/can.h)(0x69CBA689)
 I (../Core/Inc/main.h)(0x69CBA68B)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x69AAC19A)
@@ -332,7 +332,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x69AAC19A
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x69AAC19A)
-F (../Core/Src/stm32f4xx_it.c)(0x69CBB0B7)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\stm32f4xx_it.o --omf_browse m3508can_rtos\stm32f4xx_it.crf --depend m3508can_rtos\stm32f4xx_it.d)
+F (../Core/Src/stm32f4xx_it.c)(0x69CFA6E8)(--c99 -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../User -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F-I.\RTE\_M3508CAN_RTOS-ID:\Keil5\Pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="537" -D_RTE_ -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o m3508can_rtos\stm32f4xx_it.o --omf_browse m3508can_rtos\stm32f4xx_it.crf --depend m3508can_rtos\stm32f4xx_it.d)
 I (../Core/Inc/main.h)(0x69CBA68B)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x69AAC19A)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x69CBA68A)
@@ -363,7 +363,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x69AAC19A
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x69AAC19A)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x69AAC19A)
-I (../Core/Inc/stm32f4xx_it.h)(0x69CBB0B7)
+I (../Core/Inc/stm32f4xx_it.h)(0x69CFA6E8)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69AAC0A0)
 I (../Core/Inc/FreeRTOSConfig.h)(0x69CBB0B6)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69AAC0A0)
