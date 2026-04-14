@@ -39,10 +39,10 @@ int16_t PID_Angle(int16_t target_angle, int16_t current_angle, float Kp, float K
     int16_t output = (int16_t)(Kp * error + Ki * integral + Kd * derivative);
     previous_error = error;
 
-	if(output > 200)
-		{output = 200;}
-	if(output < -200)
-		{output = -200;}
+	if(output > 300)
+		{output = 300;}
+	if(output < -300)
+		{output = -300;}
 	
     return output;
 }

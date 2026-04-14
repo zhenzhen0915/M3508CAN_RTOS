@@ -179,9 +179,9 @@ void Start6020_Pid_Transmit(void const * argument)
   {
 	GM6020_Target_Angle1.angle1 = M3508_1_Data.angle;
 	GM6020_Target_Speed1.speed1	  = PID_Angle(GM6020_Target_Angle1.angle1, GM6020_1_Data.angle, 2.0f, 0.05f, 0.0025f);
-    GM6020_Speed_Transmit1.speed1 = PID_Speed(GM6020_Target_Speed1.speed1, GM6020_1_Data.speed, 45.0f, 0.0f, 2.0f);
-    GM6020_Can_send_data_1(&hcan1, GM6020_Speed_Transmit1.speed1, 0, 0, 0);
-    osDelay(1);
+  GM6020_Speed_Transmit1.speed1 = PID_Speed(GM6020_Target_Speed1.speed1, GM6020_1_Data.speed, 45.0f, 0.0f, 2.0f);
+  GM6020_Can_send_data_1(&hcan1, GM6020_Speed_Transmit1.speed1, 0, 0, 0);
+  osDelay(1);
   }
   /* USER CODE END Start6020_Pid_Transmit */
 }
